@@ -1,44 +1,31 @@
-# File Organizer Readme
+# File Organizer
 
-This Python script helps you organize files in a source directory by categorizing them into folders based on their file types. The organized files are then moved to a target directory with an added timestamp to their filenames.
+Sort a folder into images, documents, videos, audio, archives, apps, and other
+files. The tool **previews by default** and never moves or deletes originals.
 
-## How to Use
+## Try it
 
-1. **Run the Script:**
-   - Save the script to a Python file (e.g., `file_organizer.py`).
-   - Open a terminal and navigate to the directory containing the script.
-   - Run the script using the command: `python file_organizer.py`
+Use Python 3.10 or newer. From the project folder:
 
-2. **Input Source and Target Directories:**
-   - Enter the source directory path when prompted.
-   - Enter the target directory path when prompted.
+```powershell
+# Preview (writes nothing)
+py file_organizer.py "C:\\Users\\You\\Downloads" "C:\\Users\\You\\Organized"
 
-3. **File Organization:**
-   - The script will create subfolders (images, documents, videos, other) in the target directory.
-   - Files from the source directory will be categorized based on their extensions and moved to the appropriate subfolders.
-   - Timestamps will be added to the filenames to avoid overwriting.
-
-4. **Error Handling:**
-   - If any errors occur during the file organization process, they will be displayed in the terminal.
-
-## Example Usage
-
-```bash
-Enter source directory: /path/to/source
-Enter target directory: /path/to/target
-File organization completed!
+# Copy after reviewing the preview
+py file_organizer.py "C:\\Users\\You\\Downloads" "C:\\Users\\You\\Organized" --apply
 ```
 
-## Note
+Use `python3` instead of `py` on macOS or Linux. You can omit the two paths
+to enter them at prompts. Choose separate, non-nested folders.
 
-- This script categorizes files with the following extensions:
-  - Images: .jpg, .png
-  - Documents: .pdf, .docx
-  - Videos: .mp4, .avi
-  - Other: Files with extensions not listed above
+The tool keeps the original subfolder structure inside each category. If an
+identical copy is already there, it skips it. If a file with the same name has
+different contents, the new copy gets a suffix such as `report (2).pdf`. Links
+and special files are skipped. A partial run reports errors and exits nonzero;
+you can fix the folder or permission and run it again.
 
-- Ensure you have the necessary permissions to read from the source directory and write to the target directory.
+## Run checks
 
-- For any issues or errors, review the displayed error messages in the terminal.
-
-Happy file organizing!
+```text
+python -m unittest -v
+```
